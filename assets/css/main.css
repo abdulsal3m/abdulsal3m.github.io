@@ -13,7 +13,8 @@
      8. Publications .... paper entries, link row, Abstract/BibTeX panels
      9. Interior pages .. big page titles, project entries
     10. Footer .......... the green band at the bottom
-    11. Smaller screens . tablet and phone layouts
+    11. Personal page ... the sideways photo timeline
+    12. Smaller screens . tablet and phone layouts
    ========================================================================== */
 
 /* 1. Settings ------------------------------------------------------------- */
@@ -38,7 +39,7 @@
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* Widths */
-  --wrap: 78rem;                          /* max page width; lower = wider side margins */
+  --wrap: 85rem;                          /* max page width; lower = wider side margins */
   --gutter: clamp(1rem, 4vw, 2.5rem);     /* space between content and screen edge */
   --sidebar: 17rem;                       /* home left column / left labels elsewhere */
   --col-gap: clamp(2.5rem, 5vw, 4.5rem);  /* gap between left and right columns */
@@ -126,6 +127,15 @@ a:hover {
   max-width: var(--wrap);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .skip {
@@ -663,7 +673,190 @@ a:hover {
   text-transform: uppercase;
 }
 
-/* 11. Smaller screens: tablets stack the columns, phones tighten up ------ */
+/* 11. Personal page (personal.html): sideways photo timeline ------------- */
+
+.timeline {
+  /* Photo height; everything else in the timeline scales from it. */
+  --photo-h: 14rem;
+  --text-w: 19rem;                            /* width of the text beside each photo */
+  --to-line: 1.25rem;                         /* gap between the line and each photo/text */
+  --side: calc(var(--photo-h) + var(--to-line)); /* height above and below the line */
+  --axis: 2rem;                               /* band the line runs through */
+  --edge: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+  padding-top: clamp(1.5rem, 5vh, 3.5rem);
+}
+
+.timeline__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.timeline__controls[hidden] {
+  display: none;
+}
+
+.timeline__btn {
+  padding: 0 0 0.1rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  background: none;
+  color: var(--olive);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.timeline__btn:hover {
+  color: var(--olive-deep);
+  border-bottom-color: var(--olive);
+}
+
+.timeline__btn:disabled {
+  color: var(--rule-strong);
+  border-bottom-color: transparent;
+  cursor: default;
+}
+
+/* The scroller runs edge to edge of the window, but starts in line with the page title. */
+.timeline__scroller {
+  margin-inline: calc(50% - 50vw);
+  padding: 0 var(--edge) 1.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
+.timeline__scroller:focus-visible {
+  outline-offset: -2px;
+}
+
+.timeline__track {
+  position: relative;
+  display: flex;
+  gap: 3.5rem;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The line itself. */
+.timeline__track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--side) + var(--axis) / 2);
+  border-top: 1px solid var(--olive);
+}
+
+.tl-item {
+  display: grid;
+  grid-template-rows: var(--side) var(--axis) var(--side);
+  min-width: var(--text-w);
+  scroll-snap-align: start;
+}
+
+.tl-item__media {
+  position: relative;
+  margin: 0;
+}
+
+.tl-item__media img {
+  display: block;
+  width: auto;
+  height: var(--photo-h);
+  aspect-ratio: var(--aspect, auto);
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  border-radius: 2px;
+  background: var(--paper-deep);
+}
+
+.tl-item__dot {
+  grid-row: 2;
+  align-self: center;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--olive);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+
+.tl-item__text {
+  width: var(--text-w);
+}
+
+/* Photo above the line, text below. */
+.tl-item--above .tl-item__media {
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: var(--to-line);
+}
+
+.tl-item--above .tl-item__text {
+  grid-row: 3;
+  align-self: start;
+  padding-top: var(--to-line);
+}
+
+/* Photo below the line, text above. */
+.tl-item--below .tl-item__media {
+  grid-row: 3;
+  align-self: start;
+  padding-top: var(--to-line);
+}
+
+.tl-item--below .tl-item__text {
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: var(--to-line);
+}
+
+.tl-item__when {
+  color: var(--olive);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tl-item__title {
+  margin-top: 0.3rem;
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.tl-item__body {
+  margin-top: 0.4rem;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.tl-item__text > :first-child {
+  margin-top: 0;
+}
+
+.tl-item__body p + p {
+  margin-top: 0.5em;
+}
+
+/* Lets the full-width timeline reach the window edge without a sideways page scroll. */
+.is-personal {
+  overflow-x: clip;
+}
+
+/* 12. Smaller screens: tablets stack the columns, phones tighten up ------ */
 
 @media (max-width: 53.99rem) {
   .home {
@@ -723,7 +916,11 @@ a:hover {
   }
 
   .nav ul {
-    gap: 0.25rem 1.25rem;
+    gap: 0.25rem 0.9rem;
+  }
+
+  .nav a {
+    letter-spacing: 0.05em;
   }
 
   .news li {
@@ -732,6 +929,16 @@ a:hover {
 
   .pub__title {
     font-size: 1.1875rem;
+  }
+
+  .timeline {
+    --photo-h: 10.5rem;
+    --text-w: 14.5rem;
+    --to-line: 1rem;
+  }
+
+  .timeline__track {
+    gap: 2rem;
   }
 }
 

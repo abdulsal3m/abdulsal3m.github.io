@@ -1,0 +1,43 @@
+---
+layout: default
+title: Personal
+permalink: /personal/
+description: A short photo timeline of Abdul-Salem Beibitkhan's life so far.
+body_class: is-personal
+---
+{%- comment -%}
+  PERSONAL PAGE: a sideways-scrolling photo timeline.
+  Each moment comes from _data/timeline.yml. Odd moments put the photo above
+  the line and the text below; even moments flip that. The Earlier / Later
+  buttons are wired up in assets/js/site.js; styles are section 11 of
+  assets/css/main.css.
+{%- endcomment %}
+<h1 class="visually-hidden">Personal</h1>
+<section class="timeline" aria-label="Timeline">
+  <div class="timeline__controls" hidden>
+    <button type="button" class="timeline__btn" data-dir="-1">&larr; Earlier</button>
+    <button type="button" class="timeline__btn" data-dir="1">Later &rarr;</button>
+  </div>
+  <div class="timeline__scroller" tabindex="0" aria-label="Timeline, scrolls sideways">
+    <ol class="timeline__track">
+      {%- for item in site.data.timeline %}
+      {%- assign odd = forloop.index | modulo: 2 %}
+      <li class="tl-item {% if odd == 1 %}tl-item--above{% else %}tl-item--below{% endif %}">
+        <figure class="tl-item__media">
+          <img src="{{ item.image | relative_url }}" alt="{{ item.alt | escape }}" style="--aspect: {{ item.aspect | default: 'auto' }};{% if item.focus %} --focus: {{ item.focus }};{% endif %}">
+        </figure>
+        <span class="tl-item__dot" aria-hidden="true"></span>
+        <div class="tl-item__text">
+          {%- if item.when %}
+          <p class="tl-item__when">{{ item.when }}</p>
+          {%- endif %}
+          {%- if item.title %}
+          <h2 class="tl-item__title">{{ item.title }}</h2>
+          {%- endif %}
+          <div class="tl-item__body">{{ item.text | markdownify }}</div>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

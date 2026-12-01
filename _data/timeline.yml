@@ -1,0 +1,43 @@
+# PERSONAL page timeline, left to right (oldest first).
+# Photos alternate automatically: the 1st sits above the line, the 2nd below,
+# and so on, with its text on the opposite side of the line.
+#
+# Fields:
+#   image   the photo (put files in assets/img/personal/)
+#   alt     short description of the photo, read aloud by screen readers
+#   text    a sentence or two of context (Markdown)
+#   when    optional small green label above the text, e.g. a year
+#   title   optional heading above the text
+#   aspect  photo shape as width / height, e.g. "4 / 3"; the photo is cropped to fit
+#   focus   optional: which part of the photo to keep when cropping, e.g. "50% 30%"
+
+- image: /assets/img/personal/pic1.jpg
+  alt: Abdul-Salem as a toddler in a T-shirt printed with construction trucks
+  text: Before computers, it was construction trucks — at least on my shirt.
+  aspect: 4 / 3
+
+- image: /assets/img/personal/pic2.jpg
+  alt: School portrait of Abdul-Salem as a kid against a pale green wall
+  text: A school portrait from my early school years.
+  aspect: 3 / 4
+
+- image: /assets/img/personal/pic3.jpg
+  alt: Abdul-Salem with four classmates in matching school uniforms
+  text: Matching uniforms, good friends, and one perfectly timed wink.
+  aspect: 4 / 3
+
+- image: /assets/img/personal/pic4.jpg
+  alt: Abdul-Salem in a graduation gown and cap holding his diploma, standing with family
+  text: Finishing high school, with family by my side.
+  aspect: 3 / 2
+
+- image: /assets/img/personal/pic5.jpg
+  alt: Abdul-Salem in a navy graduation gown holding his diploma at the North American University commencement, with family
+  text: Graduating with a B.S. in Computer Science from North American University in Houston.
+  aspect: 4 / 5
+
+- image: /assets/img/personal/pic6.jpg
+  alt: Abdul-Salem at night in downtown Chicago, under the lit Chicago Theatre sign
+  text: A night out under the Chicago Theatre lights.
+  aspect: 3 / 4
+  focus: 50% 40%

@@ -1,0 +1,40 @@
+{%- comment -%}
+  ONE PUBLICATION ENTRY (home page "Selected papers" and the Publications page)
+  Title, authors, venue, optional note, then the link row and the
+  Abstract/BibTeX toggles. The data comes from _data/publications.yml.
+  Usage: {% include publication.html pub=pub %}
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+{%- assign pid = pub.id | default: pub.title | slugify -%}
+{%- assign primary = pub.links | first -%}
+<article class="pub">
+  <h3 class="pub__title">{% if primary %}<a href="{{ primary.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
+  <p class="pub__authors">{% include authors.html authors=pub.authors %}</p>
+  <p class="pub__venue"><em>{{ pub.venue }}</em>{% if pub.year %}, {{ pub.year }}{% endif %}{% if pub.status %} <span class="tag">{{ pub.status }}</span>{% endif %}</p>
+  {%- if pub.note %}
+  <p class="pub__note">{{ pub.note }}</p>
+  {%- endif %}
+  {%- if pub.links or pub.abstract or pub.bibtex %}
+  <ul class="pub__actions">
+    {%- for link in pub.links %}
+    <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+    {%- endfor %}
+    {%- if pub.abstract %}
+    <li><button type="button" class="pub__toggle" aria-expanded="false" aria-controls="{{ pid }}-abstract">Abstract</button></li>
+    {%- endif %}
+    {%- if pub.bibtex %}
+    <li><button type="button" class="pub__toggle" aria-expanded="false" aria-controls="{{ pid }}-bibtex">BibTeX</button></li>
+    {%- endif %}
+  </ul>
+  {%- endif %}
+  {%- if pub.abstract %}
+  <div class="pub__panel" id="{{ pid }}-abstract" hidden>
+    <p>{{ pub.abstract }}</p>
+  </div>
+  {%- endif %}
+  {%- if pub.bibtex %}
+  <div class="pub__panel pub__panel--code" id="{{ pid }}-bibtex" hidden>
+    <pre><code>{{ pub.bibtex | escape }}</code></pre>
+  </div>
+  {%- endif %}
+</article>

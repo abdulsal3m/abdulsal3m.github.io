@@ -1,9 +1,10 @@
-main:
-  - title: "Publications"
-    url: /publications/
-
-  - title: "Projects"
-    url: /portfolio/
-
-  - title: "CV"
-    url: /cv/
+# TOP MENU items, left to right. `new_tab: true` opens the link in a new tab.
+- title: About
+  url: /
+- title: Publications
+  url: /publications/
+- title: Projects
+  url: /projects/
+- title: CV
+  url: /files/cv.pdf
+  new_tab: true

@@ -1,0 +1,23 @@
+---
+layout: page
+title: Publications
+permalink: /publications/
+intro: "Also on [Google Scholar](https://scholar.google.com/citations?user=xpQXEN0AAAAJ)."
+description: Publications and preprints by Abdul-Salem Beibitkhan.
+---
+{%- comment -%}
+  PUBLICATIONS PAGE
+  Lists every entry in _data/publications.yml, grouped under its `category`
+  (the small green heading on the left), in the order categories first appear.
+{%- endcomment %}
+{%- assign groups = site.data.publications | group_by: 'category' %}
+{%- for group in groups %}
+<section class="row">
+  <h2 class="label">{{ group.name }}</h2>
+  <div class="pubs">
+    {%- for pub in group.items %}
+    {% include publication.html pub=pub %}
+    {%- endfor %}
+  </div>
+</section>
+{%- endfor %}

@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- comment -%}
+  INTERIOR PAGES (Publications, Projects, 404)
+  The big page title comes from `title:` and the italic line under it from
+  `intro:` in each page's front matter. The rest of the page follows below.
+{%- endcomment %}
+<header class="page-head">
+  <h1 class="page-title">{{ page.title }}</h1>
+  {%- if page.intro %}
+  <p class="page-intro">{{ page.intro | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  {%- endif %}
+</header>
+{{ content }}

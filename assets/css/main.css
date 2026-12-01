@@ -1,0 +1,744 @@
+/* ==========================================================================
+   abdulsal3m.github.io — all styling for the site
+   Paper, olive, ink. Newsreader for reading, IBM Plex Mono for annotation.
+
+   Sections in this file, top to bottom:
+     1. Settings ........ colors, fonts, widths (change these first)
+     2. Base ............ page background, text, links
+     3. Mono text ....... which small labels use the typewriter-style font
+     4. Top menu
+     5. Home page ....... left column (name, links) and right column sections
+     6. Rows ............ the label-on-the-left rows on Publications / Projects
+     7. Lists & news
+     8. Publications .... paper entries, link row, Abstract/BibTeX panels
+     9. Interior pages .. big page titles, project entries
+    10. Footer .......... the green band at the bottom
+    11. Smaller screens . tablet and phone layouts
+   ========================================================================== */
+
+/* 1. Settings ------------------------------------------------------------- */
+
+:root {
+  /* Colors */
+  --paper: #f2ede3;          /* page background (beige) */
+  --paper-deep: #e9e2d4;     /* Abstract/BibTeX panel background */
+  --ink: #1b1d17;            /* main text */
+  --ink-soft: #45483d;       /* secondary text: authors, venues, taglines */
+  --muted: #67695a;          /* dates, tags, small notes */
+  --olive: #3d4e2c;          /* primary green: labels, links, top bar, footer */
+  --olive-deep: #2b3820;     /* link hover */
+  --olive-line: rgba(61, 78, 44, 0.4); /* underline under links in text */
+  --rule: #d9d0bf;           /* thin divider lines */
+  --rule-strong: #bfb5a1;    /* underline under small link labels */
+  --on-olive: #e9e4d6;       /* text on the green footer */
+  --on-olive-muted: #b3b79f; /* quieter text on the green footer */
+
+  /* Fonts (loaded from Google Fonts in _includes/head.html) */
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Widths */
+  --wrap: 78rem;                          /* max page width; lower = wider side margins */
+  --gutter: clamp(1rem, 4vw, 2.5rem);     /* space between content and screen edge */
+  --sidebar: 17rem;                       /* home left column / left labels elsewhere */
+  --col-gap: clamp(2.5rem, 5vw, 4.5rem);  /* gap between left and right columns */
+  --measure: 44rem;                       /* max line length for paragraphs */
+
+  color-scheme: light;
+}
+
+/* 2. Base: background, text, links ---------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 5px solid var(--olive);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  flex: 1;
+}
+
+::selection {
+  background: var(--olive);
+  color: var(--paper);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--olive-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease, border-color 0.15s ease;
+}
+
+a:hover {
+  color: var(--olive);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+}
+
+.skip:focus {
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+/* 3. Mono text: labels, menu, dates, small links use IBM Plex Mono -------- */
+
+.label,
+.nav a,
+.profile__links a,
+.profile__location,
+.pub__actions a,
+.pub__toggle,
+.tag,
+.more a,
+.news time,
+.project__tags,
+.site-footer__links a,
+.site-footer__meta,
+.site-footer__bottom {
+  font-family: var(--mono);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+/* 4. Top menu (_includes/header.html) ------------------------------------- */
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem;
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+}
+
+.is-home .brand {
+  visibility: hidden;
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  display: inline-block;
+  padding-block: 0.2rem;
+  border-bottom: 1px solid transparent;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--olive);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--olive);
+  border-bottom-color: var(--olive);
+}
+
+/* 5. Home page (_layouts/home.html): profile left, sections right -------- */
+
+.home {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem var(--col-gap);
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.profile__photo {
+  display: block;
+  width: 100%;
+  max-width: 13rem;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1.75rem;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--paper-deep);
+}
+
+.profile__name {
+  font-size: clamp(2.25rem, 1.8rem + 1.1vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.profile__tagline {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.profile__location {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.profile__links {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.profile__links li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.profile__links a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.55rem;
+  color: var(--olive);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.profile__links a:hover {
+  color: var(--olive-deep);
+}
+
+.profile__links a:not([href^="mailto:"])::after,
+.pub__actions a[href^="http"]::after,
+.site-footer__links a[href^="http"]::after {
+  content: "\2197";
+  margin-left: 0.2em;
+  font-size: 0.9em;
+}
+
+.block + .block {
+  margin-top: 2.25rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.block > .label {
+  margin-bottom: 1rem;
+}
+
+/* Keeps the left column in view while scrolling, on screens tall enough. */
+@media (min-width: 54rem) and (min-height: 44rem) {
+  .profile {
+    position: sticky;
+    top: 2.5rem;
+  }
+}
+
+/* 6. Rows: green label on the left, content on the right ------------------ */
+
+.row {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem var(--col-gap);
+  padding-block: 2.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.label {
+  color: var(--olive);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* 7. Lists & news: About text, Now / Interests lists, News ----------------- */
+
+.prose {
+  max-width: var(--measure);
+  font-variant-numeric: oldstyle-nums;
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.prose .note {
+  margin-top: 1.25rem;
+}
+
+.list {
+  max-width: var(--measure);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  position: relative;
+  padding-left: 1.5em;
+}
+
+.list li + li {
+  margin-top: 0.3rem;
+}
+
+.list li::before {
+  content: "\2014";
+  position: absolute;
+  left: 0;
+  color: var(--olive);
+}
+
+.news {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+}
+
+.news time {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.more {
+  margin-top: 0.25rem;
+}
+
+.more a {
+  color: var(--olive);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: 0.1rem;
+}
+
+.more a:hover {
+  color: var(--olive-deep);
+  border-bottom-color: var(--olive);
+}
+
+/* 8. Publications (_includes/publication.html) --------------------------- */
+
+.pubs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  max-width: var(--measure);
+}
+
+.pub__title {
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+}
+
+.pub__title a {
+  text-decoration: none;
+}
+
+.pub__title a:hover {
+  color: var(--olive);
+}
+
+.pub__authors,
+.pub__venue {
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.pub__authors {
+  margin-top: 0.4rem;
+}
+
+.me {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pub__note {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--olive-line);
+  border-radius: 2px;
+  color: var(--olive);
+  font-size: 0.6875rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  vertical-align: 0.12em;
+}
+
+.pub__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.35rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub__actions a,
+.pub__toggle {
+  padding: 0 0 0.1rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: none;
+  color: var(--olive);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.pub__actions a:hover,
+.pub__toggle:hover {
+  color: var(--olive-deep);
+  border-bottom-color: var(--olive);
+}
+
+.pub__toggle::after {
+  content: "+";
+  display: inline-block;
+  width: 1ch;
+  margin-left: 0.35em;
+}
+
+.pub__toggle[aria-expanded="true"] {
+  border-bottom-color: var(--olive);
+}
+
+.pub__toggle[aria-expanded="true"]::after {
+  content: "\2013";
+}
+
+.pub__panel {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid var(--olive);
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.pub__panel pre {
+  margin: 0;
+  overflow-x: auto;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* 9. Interior pages: page titles (_layouts/page.html), projects ---------- */
+
+.page-head {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+}
+
+.page-title {
+  font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4rem);
+  font-weight: 380;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.page-intro {
+  max-width: 40rem;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.project__title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.project__context {
+  margin-top: 0.2rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.project__desc {
+  max-width: var(--measure);
+  margin-top: 0.6rem;
+}
+
+.project__desc p + p {
+  margin-top: 0.75em;
+}
+
+.project__tags {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* 10. Footer (_includes/footer.html): the green band at the bottom ------- */
+
+.site-footer {
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+  background: var(--olive);
+  color: var(--on-olive);
+}
+
+.site-footer a {
+  color: var(--on-olive);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #fff;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--on-olive);
+}
+
+.site-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding-block: 2.75rem 2rem;
+}
+
+.site-footer__name {
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.site-footer__meta {
+  margin-top: 0.4rem;
+  color: var(--on-olive-muted);
+  font-size: 0.75rem;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__links a {
+  font-size: 0.75rem;
+  border-bottom: 1px solid rgba(233, 228, 214, 0.3);
+  padding-bottom: 0.1rem;
+}
+
+.site-footer__links a:hover {
+  border-bottom-color: currentColor;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1.1rem 1.5rem;
+  border-top: 1px solid rgba(233, 228, 214, 0.18);
+  color: var(--on-olive-muted);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+}
+
+/* 11. Smaller screens: tablets stack the columns, phones tighten up ------ */
+
+@media (max-width: 53.99rem) {
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile__photo {
+    width: 7.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .profile__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    margin-top: 1.5rem;
+    border-top: 0;
+  }
+
+  .profile__links li {
+    border-bottom: 0;
+  }
+
+  .profile__links a {
+    gap: 0;
+    padding: 0 0 0.1rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .home__main {
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 53.99rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    padding-block: 1.75rem 2rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  .site-header__inner {
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-block: 1.25rem 0.75rem;
+  }
+
+  .is-home .brand {
+    display: none;
+  }
+
+  .nav ul {
+    gap: 0.25rem 1.25rem;
+  }
+
+  .news li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pub__title {
+    font-size: 1.1875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -1,13 +1,16 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
+
+# Same Jekyll and plugins that GitHub Pages builds with, for local previews.
+gem "jekyll", "~> 3.10"
+gem "kramdown-parser-gfm"
+gem "webrick"
 
 group :jekyll_plugins do
-  gem 'jekyll'
-  gem 'jekyll-feed'
-  gem 'jekyll-sitemap'
-  gem 'jekyll-redirect-from'
-  gem 'jemoji'
-  gem 'webrick', '~> 1.8'
+  gem "jekyll-sitemap"
 end
 
-gem 'github-pages'
-gem 'connection_pool', '2.5.0'
+# No longer bundled with recent Ruby versions.
+gem "csv"
+gem "base64"
+gem "bigdecimal"
+gem "logger"

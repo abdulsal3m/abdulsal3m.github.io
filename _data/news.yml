@@ -1,0 +1,17 @@
+# NEWS section on the home page (latest five are shown).
+# Newest first. `date` sets the month shown on the left; `text` is Markdown.
+
+- date: 2026-10-01
+  text: Talked about post-quantum Lightning in a [deep-dive interview](https://christinedkim.substack.com/p/issue-60) with *BTC Before Light*.
+
+- date: 2026-09-12
+  text: "*PQLN*, a post-quantum extension of the Lightning Network, is [on arXiv](https://arxiv.org/abs/2609.13781) and under review at IEEE TIFS."
+
+- date: 2026-06-11
+  text: "*LNTest*, a testbed for Lightning Network botnets, is [on arXiv](https://arxiv.org/abs/2606.12887) and accepted at ARES 2026."
+
+- date: 2026-05-01
+  text: Joined [Prof. Marcus Botacin](https://marcusbotacin.github.io/)'s lab at Texas A&M as a volunteer research assistant.
+
+- date: 2026-03-22
+  text: My first paper, *Left Behind*, is on [arXiv](https://arxiv.org/abs/2603.21036) — a benchmark of how eight LLMs handle Kazakh and Mongolian.

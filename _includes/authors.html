@@ -1,0 +1,13 @@
+{%- comment -%}
+  AUTHOR LIST inside a publication entry: "A, B, and C", with your name in
+  bold (any spelling listed under `aliases` in _config.yml).
+  Usage: {% include authors.html authors=pub.authors %}
+{%- endcomment -%}
+{%- for a in include.authors -%}
+{%- assign clean = a | remove: '*' | remove: '†' | strip -%}
+{%- if site.author.aliases contains clean -%}<span class="me">{{ a }}</span>{%- else -%}{{ a }}{%- endif -%}
+{%- if forloop.rindex0 == 1 -%}
+{%- if forloop.length > 2 -%}{{ ', and ' }}{%- else -%}{{ ' and ' }}{%- endif -%}
+{%- elsif forloop.rindex0 > 1 -%}{{ ', ' }}
+{%- endif -%}
+{%- endfor -%}

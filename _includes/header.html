@@ -1,0 +1,20 @@
+{%- comment -%}
+  TOP MENU (every page)
+  Your name on the left (hidden on the home page, where the big name is) and
+  the menu on the right. Menu items come from _data/navigation.yml. The CV
+  item only appears while the CV file exists.
+{%- endcomment %}
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.author.name }}</a>
+      {%- assign cv_file = site.static_files | where: 'path', site.author.cv_pdf | first %}
+      <nav class="nav" aria-label="Main">
+        <ul>
+          {%- for item in site.data.navigation %}
+          {%- if item.url == site.author.cv_pdf %}{% unless cv_file %}{% continue %}{% endunless %}{% endif %}
+          <li><a href="{{ item.url | relative_url }}"{% if item.new_tab %} target="_blank" rel="noopener"{% endif %}{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>

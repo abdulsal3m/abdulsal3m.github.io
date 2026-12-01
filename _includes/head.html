@@ -1,16 +1,53 @@
-{% include base_path %}
+{%- comment -%}
+  <HEAD> TAGS (every page; nothing here is visible on the page)
+  Browser tab title, the description search engines and link previews show,
+  the favicon, fonts, and the stylesheet. On the home page it also adds
+  structured data that helps search engines connect your profiles.
+{%- endcomment %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page.url == '/' %}
+  {%- assign page_title = site.title %}
+  {%- else %}
+  {%- assign page_title = page.title | append: ' · ' | append: site.title %}
+  {%- endif %}
+  {%- assign page_description = page.description | default: site.description | strip_html | normalize_whitespace %}
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description | escape }}">
+  <meta name="author" content="{{ site.author.name }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta name="theme-color" content="#f2ede3">
 
-<meta charset="utf-8">
+  <meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  {%- if site.author.photo %}
+  <meta property="og:image" content="{{ site.author.photo | absolute_url }}">
+  {%- endif %}
+  <meta name="twitter:card" content="summary">
 
-{% include seo.html %}
-
-<link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-</script>
-
-<!-- For all browsers -->
-<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <noscript><style>.pub__panel[hidden] { display: block; } .pub__toggle { display: none; }</style></noscript>
+  {%- if page.url == '/' %}
+  {%- assign same_as = site.author.links | map: 'url' %}
+  {%- if site.author.orcid %}{% assign same_as = same_as | push: site.author.orcid %}{% endif %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ site.author.name | jsonify }},
+    "alternateName": {{ site.author.aliases | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "email": {{ site.author.email | prepend: 'mailto:' | jsonify }},
+    "address": {{ site.author.location | jsonify }},
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ site.author.alma_mater | jsonify }} },
+    "sameAs": {{ same_as | jsonify }}
+  }
+  </script>
+  {%- endif %}

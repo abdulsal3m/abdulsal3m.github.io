@@ -1,0 +1,62 @@
+# PROJECTS page. Newest first. `description` is Markdown.
+#
+# Fields: title, period, context (lab / advisor), description, tags (list),
+#         links (list of { label, url })
+
+- title: AutoStreamYara
+  period: 2026 – now
+  context: Texas A&M University · Prof. Marcus Botacin
+  description: >-
+    Streaming malware classification that learns new families day by day and
+    distills what it learns into YARA rules. I built the lab's prototype-based
+    neural network, which matches tree-model accuracy with ~10× less memory and
+    ~11× smaller rules, and audited the rule extractor, raising 100-family rule
+    accuracy from 7% to 93% with a precision-based pruner.
+  tags: [Malware detection, YARA, Continual learning]
+
+- title: PQLN — post-quantum Lightning Network
+  period: 2025 – 2026
+  context: East Texas A&M University · Prof. Ahmet Kurt
+  description: >-
+    The first post-quantum design and implementation for Lightning's off-chain
+    protocol. I built the first end-to-end prototype in rust-lightning, adding
+    hybrid ML-KEM/ML-DSA protection to the transport handshake, gossip,
+    invoices, and payment onions while staying interoperable with unmodified
+    nodes.
+  tags: [Rust, rust-lightning, ML-KEM, ML-DSA, Noise protocol]
+  links:
+    - label: Paper
+      url: https://arxiv.org/abs/2609.13781
+    - label: Prototype
+      url: https://github.com/abdulsal3m/PQ-LN
+    - label: Code
+      url: https://github.com/ahmet-kurt/pq-rust-lightning
+
+- title: LNTest — Lightning botnet testbed
+  period: 2025 – 2026
+  context: East Texas A&M University · Prof. Ahmet Kurt
+  description: >-
+    A reproducible testbed for botnets that use the Lightning Network as a
+    command channel. I fixed the formation hangs and channel deadlocks that
+    blocked large botnets, then ran the paper's full evaluation of topology
+    formation, command propagation, and takedown resilience.
+  tags: [Docker, Core Lightning, Bitcoin Core, Botnets]
+  links:
+    - label: Paper
+      url: https://arxiv.org/abs/2606.12887
+    - label: Code
+      url: https://github.com/ThomasBakaysaJr/LNTest
+
+- title: Left Behind — LLMs on low-resource languages
+  period: "2026"
+  context: Independent project
+  description: >-
+    A benchmark of eight LLMs across English, Kazakh, and Mongolian under five
+    prompting conditions, with 2,000 graded responses. Models stay fluent in
+    low-resource languages while losing 13.8–16.7 points of accuracy.
+  tags: [Python, LLM evaluation, Multilingual NLP]
+  links:
+    - label: Paper
+      url: https://arxiv.org/abs/2603.21036
+    - label: Code
+      url: https://github.com/abdulsal3m/left-behind-clt

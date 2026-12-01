@@ -1,0 +1,164 @@
+# PUBLICATIONS page, and "Selected papers" on the home page.
+# Listed in the order they should appear. The publications page groups
+# them by `category`, in the order each category first appears below.
+#
+# Fields:
+#   id        short unique slug (used for the Abstract/BibTeX toggles)
+#   category  heading on the publications page, e.g. "Conference papers"
+#   title, authors (list, in order; mark equal contribution with *), venue, year
+#   note      optional small line under the venue, e.g. "*Equal contribution"
+#   status    optional tag, e.g. "Under review"
+#   selected  true to also show the paper on the home page
+#   links     list of { label, url }, e.g. Paper, Preprint, Code, Slides
+#   abstract, bibtex  optional; each adds a toggle under the entry
+
+- id: pqln
+  category: Under review
+  title: "PQLN: Post-Quantum Security for the Bitcoin Lightning Network's Off-Chain Surfaces"
+  authors:
+    - Ahmet Kurt
+    - Abdul-Salem Beibitkhan
+    - Yacoub Hanna
+    - Abdullah Aydeger
+  venue: Under review at IEEE Transactions on Information Forensics and Security (TIFS)
+  year: 2026
+  selected: true
+  links:
+    - label: Preprint
+      url: https://arxiv.org/abs/2609.13781
+    - label: Code
+      url: https://github.com/ahmet-kurt/pq-rust-lightning
+    - label: Node
+      url: https://github.com/ahmet-kurt/pq-ldk-sample
+    - label: Prototype
+      url: https://github.com/abdulsal3m/PQ-LN
+  abstract: >-
+    A cryptographically relevant quantum computer will break the elliptic-curve
+    cryptography behind Bitcoin and its Lightning Network, the most widely used
+    payment channel network. Even a post-quantum consensus upgrade of Bitcoin
+    would not cover Lightning's off-chain surfaces, so its gossip, peer
+    transport, invoices, payment onions, and offers need separate protection.
+    An adversary can already record Lightning's encrypted traffic today and
+    decrypt it once such a computer exists. Lightning can therefore move to
+    post-quantum cryptography now, without waiting for Bitcoin, and stop such
+    harvest-now-decrypt-later attacks along with node impersonation, invoice
+    forgery, and payment deanonymization. In this paper, we propose PQLN, a
+    hybrid post-quantum extension of Lightning that protects all of these
+    surfaces with the lattice-based standards ML-DSA and ML-KEM. PQLN
+    distributes post-quantum node identities through Lightning's gossip,
+    hybridizes the transport handshake, adds post-quantum signatures to
+    invoices, commits post-quantum keys in offers, and makes payment onions
+    hybrid. Since post-quantum material is much larger than its elliptic-curve
+    counterpart, we introduce techniques that fit it into Lightning's existing
+    message formats and size limits. We analyze the security of PQLN against a
+    quantum adversary and implement it in rust-lightning, a major Lightning
+    implementation. Our evaluation with real Lightning nodes shows that PQLN
+    nodes interoperate with unmodified nodes. The added cryptographic
+    operations take at most 0.33 milliseconds, and the main cost is
+    communication, since gossip data grows about tenfold with ML-DSA and about
+    fourfold with the smaller Falcon. To our knowledge, PQLN is the first
+    post-quantum design, implementation, and evaluation for Lightning.
+  bibtex: |-
+    @misc{kurt2026pqln,
+      title         = {{PQLN}: Post-Quantum Security for the Bitcoin Lightning Network's Off-Chain Surfaces},
+      author        = {Kurt, Ahmet and Beibitkhan, Abdul-Salem and Hanna, Yacoub and Aydeger, Abdullah},
+      year          = {2026},
+      eprint        = {2609.13781},
+      archivePrefix = {arXiv},
+      primaryClass  = {cs.CR},
+      url           = {https://arxiv.org/abs/2609.13781}
+    }
+
+- id: lntest
+  category: Conference papers
+  title: "LNTest: A Testbed for Evaluating Bitcoin Lightning Network-Based Botnets"
+  authors:
+    - Thomas Bakaysa*
+    - Ahmet Kurt*
+    - Abdul-Salem Beibitkhan
+    - Jesus Maria Romo Diaz de Leon
+    - Tag Kalat
+    - Joshua Kramer
+    - Estela Rodriguez
+    - Abraham Watkins
+    - Abdullah Aydeger
+  venue: 21st International Conference on Availability, Reliability and Security (ARES)
+  year: 2026
+  note: "*Equal contribution"
+  selected: true
+  links:
+    - label: Paper
+      url: https://arxiv.org/abs/2606.12887
+    - label: Code
+      url: https://github.com/ThomasBakaysaJr/LNTest
+  abstract: >-
+    Bitcoin's Lightning Network (LN) can be exploited as a covert, low-cost
+    command-and-control (C&C) channel for botnets, as demonstrated by the LNBot
+    and D-LNBot designs. However, both remain proof-of-concept prototypes
+    evaluated only through simulation, leaving key questions about real-world
+    topology formation, propagation complexity, and resilience to takedowns
+    unanswered. We present LNTest, the first reusable testbed for LN-based
+    botnets, built from Core Lightning nodes containerized with Docker over a
+    shared Bitcoin Core regtest chain. LNTest supports three overlay topology
+    modes (a deterministic chain, autonomous peer discovery, and user-supplied
+    graphs), enabling controlled experiments across different botnet
+    structures. Using LNTest, we report three main findings. First, D-LNBot's
+    autonomous formation protocol does not produce the uniform chain from its
+    design; instead, it creates a clustered chain in which cliques are linked
+    by bridge nodes whose removal fragments the network. Second, command
+    propagation scales linearly with botnet size (Θ(n)), not the O(m log n)
+    previously claimed, and gains nothing from higher neighbor connectivity.
+    Third, the overlay topology determines the effectiveness of takedown
+    strategies: uniform-degree chains resist targeted removal but fragment
+    under random failure, scale-free topologies show the opposite pattern, and
+    the autonomous clustered chain is fragile under both, making it the most
+    vulnerable of the three. LNTest is released as open source, with a script
+    that reproduces all our experiments, to support reproducible research on
+    LN-based botnet defenses.
+  bibtex: |-
+    @inproceedings{bakaysa2026lntest,
+      title     = {{LNTest}: A Testbed for Evaluating Bitcoin Lightning Network-Based Botnets},
+      author    = {Bakaysa, Thomas and Kurt, Ahmet and Beibitkhan, Abdul-Salem and Romo Diaz de Leon, Jesus Maria and Kalat, Tag and Kramer, Joshua and Rodriguez, Estela and Watkins, Abraham and Aydeger, Abdullah},
+      booktitle = {Proceedings of the 21st International Conference on Availability, Reliability and Security (ARES)},
+      year      = {2026},
+      url       = {https://arxiv.org/abs/2606.12887}
+    }
+
+- id: left-behind
+  category: Symposium presentations
+  title: "Left Behind: Cross-Lingual Transfer as a Bridge for Low-Resource Languages in Large Language Models"
+  authors:
+    - Abdul-Salem Beibitkhan
+  venue: Texas NLP Symposium
+  year: 2026
+  selected: true
+  links:
+    - label: Paper
+      url: https://arxiv.org/abs/2603.21036
+    - label: Code
+      url: https://github.com/abdulsal3m/left-behind-clt
+  abstract: >-
+    We investigate how large language models perform on low-resource languages
+    by benchmarking eight LLMs across five experimental conditions in English,
+    Kazakh, and Mongolian. Using 50 hand-crafted questions spanning factual,
+    reasoning, technical, and culturally grounded categories, we evaluate 2,000
+    responses on accuracy, fluency, and completeness. We find a consistent
+    performance gap of 13.8–16.7 percentage points between English and
+    low-resource language conditions, with models maintaining surface-level
+    fluency while producing significantly less accurate content. Cross-lingual
+    transfer—prompting models to reason in English before translating
+    back—yields selective gains for bilingual architectures (+2.2pp to +4.3pp)
+    but provides no benefit to English-dominant models. Our results demonstrate
+    that current LLMs systematically underserve low-resource language
+    communities, and that effective mitigation strategies are
+    architecture-dependent rather than universal.
+  bibtex: |-
+    @misc{beibitkhan2026leftbehind,
+      title         = {Left Behind: Cross-Lingual Transfer as a Bridge for Low-Resource Languages in Large Language Models},
+      author        = {Beibitkhan, Abdul-Salem},
+      year          = {2026},
+      eprint        = {2603.21036},
+      archivePrefix = {arXiv},
+      primaryClass  = {cs.CL},
+      url           = {https://arxiv.org/abs/2603.21036}
+    }

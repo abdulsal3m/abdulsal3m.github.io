@@ -1,0 +1,96 @@
+---
+layout: default
+---
+{%- comment -%}
+  HOME PAGE LAYOUT
+  Left column: photo, name, tagline, location, and links (all set in
+  _config.yml under `author:`). It stays in place while you scroll.
+  Right column: About, Now, Interests, News, Selected papers.
+  The words themselves live in index.md and _data/; this file only arranges them.
+{%- endcomment %}
+{%- assign name_parts = site.author.name | split: ' ' %}
+{%- assign cv_file = site.static_files | where: 'path', site.author.cv_pdf | first %}
+<div class="home">
+  {%- comment %} ===== LEFT COLUMN: photo, name, tagline, links ===== {% endcomment %}
+  <aside class="profile" aria-label="Profile">
+    {%- if site.author.photo %}
+    <img class="profile__photo" src="{{ site.author.photo | relative_url }}" alt="Portrait of {{ site.author.name }}" width="400" height="500">
+    {%- endif %}
+    <h1 class="profile__name">{{ name_parts | join: '<br>' }}</h1>
+    <p class="profile__tagline">{{ site.author.tagline }}</p>
+    <p class="profile__location">{{ site.author.location }}</p>
+    <ul class="profile__links">
+      <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
+      {%- if cv_file %}
+      <li><a href="{{ cv_file.path | relative_url }}" target="_blank" rel="noopener">CV (PDF)</a></li>
+      {%- endif %}
+      {%- for link in site.author.links %}
+      <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+      {%- endfor %}
+    </ul>
+  </aside>
+
+  {%- comment %} ===== RIGHT COLUMN ===== {% endcomment %}
+  <div class="home__main">
+    {%- comment %} ABOUT: the text below the front matter in index.md {% endcomment %}
+    <section class="block">
+      <h2 class="label">About</h2>
+      <div class="prose">
+{{ content }}
+      </div>
+    </section>
+
+    {%- comment %} NOW: the `now:` list in index.md {% endcomment %}
+    {%- if page.now %}
+    <section class="block">
+      <h2 class="label">Now</h2>
+      <ul class="list">
+        {%- for item in page.now %}
+        <li>{{ item | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    {%- comment %} INTERESTS: the `interests:` list in index.md {% endcomment %}
+    {%- if page.interests %}
+    <section class="block">
+      <h2 class="label">Interests</h2>
+      <ul class="list">
+        {%- for item in page.interests %}
+        <li>{{ item | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    {%- comment %} NEWS: latest five items from _data/news.yml {% endcomment %}
+    {%- if site.data.news.size > 0 %}
+    <section class="block">
+      <h2 class="label">News</h2>
+      <ul class="news">
+        {%- for item in site.data.news limit: 5 %}
+        <li>
+          <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
+          <span>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    {%- comment %} SELECTED PAPERS: entries marked `selected: true` in _data/publications.yml {% endcomment %}
+    {%- assign selected = site.data.publications | where: 'selected', true %}
+    {%- if selected.size > 0 %}
+    <section class="block">
+      <h2 class="label">Selected papers</h2>
+      <div class="pubs">
+        {%- for pub in selected %}
+        {% include publication.html pub=pub %}
+        {%- endfor %}
+        <p class="more"><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+      </div>
+    </section>
+    {%- endif %}
+  </div>
+</div>

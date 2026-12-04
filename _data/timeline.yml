@@ -18,7 +18,7 @@
 
 - image: /assets/img/personal/pic2.jpg
   alt: School portrait of Abdul-Salem as a kid against a pale green wall
-  text: In my opinion, the best picture taken of me ever. At my grandparents' house, where I spent every summer of my childhood.
+  text: The best picture taken of me ever. At my grandparents' house, where I spent every summer of my childhood.
   aspect: 3 / 4
 
 - image: /assets/img/personal/pic3.jpg
@@ -28,16 +28,16 @@
 
 - image: /assets/img/personal/pic4.jpg
   alt: Abdul-Salem in a graduation gown and cap holding his diploma, standing with family
-  text: Graduated from high school in Almaty, Kazakhstan, a rough ride but I can't thank my friends, and family enough.
+  text: HS graduation - Almaty, Kazakhstan. Boarding school really prepped me for my transatlantic move.
   aspect: 3 / 2
 
 - image: /assets/img/personal/pic5.jpg
   alt: Abdul-Salem in a navy graduation gown holding his diploma at the North American University commencement, with family
-  text: Graduating from North American University in Houston, learned the most about myself here. 
+  text: College Graduation - Houston. Learned my biggest lessons to date, both academically, and personally, wouldn't trade it for the world.
   aspect: 4 / 5
 
 - image: /assets/img/personal/pic6.jpg
   alt: Abdul-Salem at night in downtown Chicago, under the lit Chicago Theatre sign
-  text: Next, a Ph.D. student at ?
+  text: Next, Ph.D. student at ?
   aspect: 3 / 4
   focus: 50% 40%

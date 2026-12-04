@@ -13,31 +13,31 @@
 
 - image: /assets/img/personal/pic1.jpg
   alt: Abdul-Salem as a toddler in a T-shirt printed with construction trucks
-  text: Before computers, it was construction trucks — at least on my shirt.
+  text: I was born in Ölgii, Mongolia in 2004, to a Kazakh family, and the oldest of 5 siblings.
   aspect: 4 / 3
 
 - image: /assets/img/personal/pic2.jpg
   alt: School portrait of Abdul-Salem as a kid against a pale green wall
-  text: A school portrait from my early school years.
+  text: In my opinion, the best picture taken of me ever. At my grandparents' house, where I spent every summer of my childhood.
   aspect: 3 / 4
 
 - image: /assets/img/personal/pic3.jpg
   alt: Abdul-Salem with four classmates in matching school uniforms
-  text: Matching uniforms, good friends, and one perfectly timed wink.
+  text: Moved to Ulaanbaatar at 10, learned English which opened a whole new world to me. 
   aspect: 4 / 3
 
 - image: /assets/img/personal/pic4.jpg
   alt: Abdul-Salem in a graduation gown and cap holding his diploma, standing with family
-  text: Finishing high school, with family by my side.
+  text: Graduated from high school in Almaty, Kazakhstan, a rough ride but I can't thank my friends, and family enough.
   aspect: 3 / 2
 
 - image: /assets/img/personal/pic5.jpg
   alt: Abdul-Salem in a navy graduation gown holding his diploma at the North American University commencement, with family
-  text: Graduating with a B.S. in Computer Science from North American University in Houston.
+  text: Graduating from North American University in Houston, learned the most about myself here. 
   aspect: 4 / 5
 
 - image: /assets/img/personal/pic6.jpg
   alt: Abdul-Salem at night in downtown Chicago, under the lit Chicago Theatre sign
-  text: A night out under the Chicago Theatre lights.
+  text: Next, a Ph.D. student at ?
   aspect: 3 / 4
   focus: 50% 40%
